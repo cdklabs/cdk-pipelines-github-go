@@ -73,7 +73,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -84,10 +84,10 @@ pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &
 })
 
 // Build the stages
-betaStage := NewMyStage(app, jsii.String("Beta"), &StageProps{
+betaStage := newMyStage(app, jsii.String("Beta"), &StageProps{
 	Env: *bETA_ENV,
 })
-prodStage := NewMyStage(app, jsii.String("Prod"), &StageProps{
+prodStage := newMyStage(app, jsii.String("Prod"), &StageProps{
 	Env: *pROD_ENV,
 })
 
@@ -185,7 +185,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -222,7 +222,7 @@ func newMyGitHubActionRole(scope Construct, id *string, props StackProps) *myGit
 	newStack_Override(this, scope, id, props)
 
 	provider := cdkpipelinesgithub.NewGitHubActionRole(this, jsii.String("github-action-role"), &GitHubActionRoleProps{
-		Repos: []*string{
+		Repos: &[]*string{
 			jsii.String("myUser/myRepo"),
 		},
 	})
@@ -230,7 +230,7 @@ func newMyGitHubActionRole(scope Construct, id *string, props StackProps) *myGit
 }
 
 app := awscdk.NewApp()
-NewMyGitHubActionRole(app, jsii.String("MyGitHubActionRole"))
+newMyGitHubActionRole(app, jsii.String("MyGitHubActionRole"))
 app.Synth()
 ```
 
@@ -249,7 +249,7 @@ func newMyGitHubActionRole(scope Construct, id *string, props StackProps) *myGit
 	newStack_Override(this, scope, id, props)
 
 	provider := cdkpipelinesgithub.NewGitHubActionRole(this, jsii.String("github-action-role"), &GitHubActionRoleProps{
-		SubjectClaims: []*string{
+		SubjectClaims: &[]*string{
 			jsii.String("repo:owner/repo1:ref:refs/heads/main"),
 			jsii.String("repo:owner/repo1:environment:prod"),
 		},
@@ -258,7 +258,7 @@ func newMyGitHubActionRole(scope Construct, id *string, props StackProps) *myGit
 }
 
 app := awscdk.NewApp()
-NewMyGitHubActionRole(app, jsii.String("MyGitHubActionRole"))
+newMyGitHubActionRole(app, jsii.String("MyGitHubActionRole"))
 app.Synth()
 ```
 
@@ -280,7 +280,7 @@ func newMyGitHubActionRole(scope Construct, id *string, props StackProps) *myGit
 	newStack_Override(this, scope, id, props)
 
 	provider := cdkpipelinesgithub.NewGitHubActionRole(this, jsii.String("github-action-role"), &GitHubActionRoleProps{
-		Repos: []*string{
+		Repos: &[]*string{
 			jsii.String("myUser/myRepo"),
 		},
 		Provider: *cdkpipelinesgithub.GitHubActionRole_ExistingGitHubActionsProvider(this),
@@ -305,7 +305,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -331,7 +331,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -365,12 +365,12 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
 	}),
-	DockerCredentials: []DockerCredential{
+	DockerCredentials: &[]DockerCredential{
 		*cdkpipelinesgithub.DockerCredential_Ecr(jsii.String("<account-id>.dkr.ecr.<aws-region>.amazonaws.com")),
 		*cdkpipelinesgithub.DockerCredential_Ghcr(),
 		*cdkpipelinesgithub.DockerCredential_DockerHub(&DockerHubCredentialSecrets{
@@ -402,7 +402,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -423,7 +423,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -447,7 +447,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -486,7 +486,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -494,17 +494,17 @@ pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &
 })
 
 // "Beta" stage with a pre-check that uses code from the repo and an action
-stage := NewMyStage(app, jsii.String("Beta"), &StageProps{
+stage := newMyStage(app, jsii.String("Beta"), &StageProps{
 	Env: *bETA_ENV,
 })
 pipeline.AddStage(stage, &AddStageOpts{
-	Pre: []Step{
+	Pre: &[]Step{
 		*cdkpipelinesgithub.NewGitHubActionStep(jsii.String("PreBetaDeployAction"), &GitHubActionStepProps{
 			Permissions: &JobPermissions{
 				IdToken: *cdkpipelinesgithub.JobPermission_WRITE,
 				Contents: *cdkpipelinesgithub.JobPermission_WRITE,
 			},
-			JobSteps: []JobStep{
+			JobSteps: &[]JobStep{
 				&JobStep{
 					Name: jsii.String("Checkout"),
 					Uses: jsii.String("actions/checkout@v4"),
@@ -547,7 +547,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -564,7 +564,7 @@ pipeline.AddStageWithGitHubOptions(awscdk.NewStage(this, jsii.String("Beta"), &S
 		Name: jsii.String("beta"),
 	},
 })
-pipeline.AddStageWithGitHubOptions(NewMyStage(this, jsii.String("Prod"), &StageProps{
+pipeline.AddStageWithGitHubOptions(newMyStage(this, jsii.String("Prod"), &StageProps{
 	Env: *pROD_ENV,
 }), &AddGitHubStageOptions{
 	GitHubEnvironment: &GitHubEnvironment{
@@ -668,7 +668,7 @@ app := awscdk.NewApp()
 
 pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &GitHubWorkflowProps{
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -677,7 +677,7 @@ pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("Pipeline"), &
 		Permissions: &JobPermissions{
 			Packages: *cdkpipelinesgithub.JobPermission_READ,
 		},
-		SetupSteps: []JobStep{
+		SetupSteps: &[]JobStep{
 			&JobStep{
 				Name: jsii.String("Setup Docker QEMU"),
 				Uses: jsii.String("docker/setup-qemu-action@v3"),
@@ -714,7 +714,7 @@ pipeline := cdkpipelinesgithub.NewGitHubWorkflow(app, jsii.String("SequentialPip
 		CancelInProgress: jsii.Boolean(true),
 	},
 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-		Commands: []*string{
+		Commands: &[]*string{
 			jsii.String("yarn install"),
 			jsii.String("yarn build"),
 		},
@@ -802,7 +802,7 @@ synthesized against.
 >
 > pipeline := cdkpipelinesgithub.NewGitHubWorkflow(awscdk.NewApp(), jsii.String("Pipeline"), &GitHubWorkflowProps{
 > 	Synth: awscdk.NewShellStep(jsii.String("Build"), &ShellStepProps{
-> 		Commands: []*string{
+> 		Commands: &[]*string{
 > 			jsii.String("echo \"nothing to do (cdk.out is committed)\""),
 > 		},
 > 	}),
